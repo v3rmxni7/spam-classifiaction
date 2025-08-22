@@ -1,5 +1,3 @@
-# src/model_trainer.py
-
 import os
 import pickle
 from sklearn.model_selection import train_test_split
