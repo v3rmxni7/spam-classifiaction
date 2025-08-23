@@ -17,7 +17,7 @@ def predict_message(message: str) -> str:
 
 if __name__ == "__main__":
     while True:
-        msg = input("Enter a message (or type 'exit' to quit): ")
+        msg = input("Enter a sample message (or type 'exit' to quit): ")
         if msg.lower() == "exit":
             break
         result = predict_message(msg)
