@@ -13,7 +13,11 @@ class FeatureExtractor:
         os.makedirs(self.output_path, exist_ok=True)
 
     def load_data(self):
-        return pd.read_csv(self.input_path)
+        df = pd.read_csv(self.input_path)
+        # Drop rows where 'message' is NaN or empty
+        df = df.dropna(subset=["message"])
+        df["message"] = df["message"].astype(str).str.strip()
+        return df
 
     def extract_features(self, df):
         X = self.vectorizer.fit_transform(df["message"])
@@ -30,12 +34,16 @@ class FeatureExtractor:
         df = self.load_data()
         X, y = self.extract_features(df)
         self.save_vectorizer()
+
+        # Save features and labels
         X_path = os.path.join(self.output_path, "X_features.pkl")
         y_path = os.path.join(self.output_path, "y_labels.pkl")
+
         with open(X_path, "wb") as f:
             pickle.dump(X, f)
         with open(y_path, "wb") as f:
             pickle.dump(y, f)
+
         print(f"Features saved at: {X_path}")
         print(f"Labels saved at: {y_path}")
 
